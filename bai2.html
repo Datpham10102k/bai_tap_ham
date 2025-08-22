@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi giữa feet và meters</title>
+</head>
+<body>
+<h1>Chuyển đổi giữa feet và meters</h1>
+<label for="feet">Nhập số feet:</label>
+<input type="number" id="feet">
+<label for="met">Nhập số mét</label>
+<input type="number" id="met"> <br> <br>
+<button onclick="getfeet();getmet()" >Quy đổi</button>
+<p id="resultfeet"></p>
+<p id="resultmet"></p>
+<script>
+    function tinhfeet (met){
+        return  3.279 * met;
+    }
+    function tinhmet (feet){
+        return  0.305 * feet;
+    }
+    function getfeet(){
+        let met = document.getElementById("met").value;
+        let feet = tinhfeet(met);
+        document.getElementById("resultfeet").innerHTML = ` ${met} met = ${feet} feet `;
+    }
+    function getmet(){
+        let feet = document.getElementById("feet").value;
+        let met = tinhmet(feet);
+        document.getElementById("resultmet").innerHTML = ` ${feet} feet = ${met} met `;
+
+    }
+</script>
+</body>
+</html>
